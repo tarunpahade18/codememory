@@ -1,119 +1,119 @@
-﻿{
-    "name":  "folder-ai-history",
-    "displayName":  "Folder AI History",
-    "description":  "Browse Codex, OpenCode, and Cursor prompts for the current workspace folder.",
-    "version":  "0.1.0",
-    "publisher":  "tarun-p-10",
-    "engines":  {
-                    "vscode":  "^1.85.0"
+{
+    "name": "code-memory",
+    "displayName": "Code Memory",
+    "description": "Browse Codex, OpenCode, and Cursor prompts for the current workspace folder.",
+    "version": "0.1.0",
+    "publisher": "tarun-p-10",
+    "engines": {
+        "vscode": "^1.85.0"
+    },
+    "categories": [
+        "Other"
+    ],
+    "activationEvents": [
+        "onStartupFinished",
+        "onView:folderAIHistory.history"
+    ],
+    "main": "./out/extension.js",
+    "contributes": {
+        "viewsContainers": {
+            "activitybar": [
+                {
+                    "id": "folderAIHistory",
+                    "title": "AI History",
+                    "icon": "media/history.svg"
+                }
+            ]
+        },
+        "views": {
+            "folderAIHistory": [
+                {
+                    "id": "folderAIHistory.history",
+                    "name": "Conversations",
+                    "when": "workspaceFolderCount != 0"
+                }
+            ]
+        },
+        "menus": {
+            "view/title": [
+                {
+                    "command": "folderAIHistory.refresh",
+                    "when": "view == folderAIHistory.history",
+                    "group": "navigation"
                 },
-    "categories":  [
-                       "Other"
-                   ],
-    "activationEvents":  [
-                             "onStartupFinished",
-                             "onView:folderAIHistory.history"
-                         ],
-    "main":  "./out/extension.js",
-    "contributes":  {
-                        "viewsContainers":  {
-                                                "activitybar":  [
-                                                                    {
-                                                                        "id":  "folderAIHistory",
-                                                                        "title":  "AI History",
-                                                                        "icon":  "media/history.svg"
-                                                                    }
-                                                                ]
-                                            },
-                        "views":  {
-                                      "folderAIHistory":  [
-                                                              {
-                                                                  "id":  "folderAIHistory.history",
-                                                                  "name":  "Conversations",
-                                                                  "when":  "workspaceFolderCount != 0"
-                                                              }
-                                                          ]
-                                  },
-                        "menus":  {
-                                      "view/title":  [
-                                                         {
-                                                             "command":  "folderAIHistory.refresh",
-                                                             "when":  "view == folderAIHistory.history",
-                                                             "group":  "navigation"
-                                                         },
-                                                         {
-                                                             "command":  "folderAIHistory.showOutput",
-                                                             "when":  "view == folderAIHistory.history",
-                                                             "group":  "navigation"
-                                                         },
-                                                         {
-                                                             "command":  "folderAIHistory.openSettings",
-                                                             "when":  "view == folderAIHistory.history",
-                                                             "group":  "navigation"
-                                                         }
-                                                     ]
-                                  },
-                        "commands":  [
-                                         {
-                                             "command":  "folderAIHistory.refresh",
-                                             "title":  "AI History: Refresh",
-                                             "icon":  "$(refresh)"
-                                         },
-                                         {
-                                             "command":  "folderAIHistory.showOutput",
-                                             "title":  "AI History: Show Output",
-                                             "icon":  "$(output)"
-                                         },
-                                         {
-                                             "command":  "folderAIHistory.openPrompt",
-                                             "title":  "AI History: Open Prompt"
-                                         },
-                                         {
-                                             "command":  "folderAIHistory.openSettings",
-                                             "title":  "AI History: Configure Sources",
-                                             "icon":  "$(settings-gear)"
-                                         }
-                                     ],
-                        "configuration":  {
-                                              "title":  "Folder AI History",
-                                              "properties":  {
-                                                                 "folderAIHistory.sources.codex":  {
-                                                                                                       "type":  "boolean",
-                                                                                                       "default":  true,
-                                                                                                       "description":  "Read Codex session history."
-                                                                                                   },
-                                                                 "folderAIHistory.sources.opencode":  {
-                                                                                                          "type":  "boolean",
-                                                                                                          "default":  true,
-                                                                                                          "description":  "Read OpenCode session history."
-                                                                                                      },
-                                                                 "folderAIHistory.sources.cursor":  {
-                                                                                                        "type":  "boolean",
-                                                                                                        "default":  true,
-                                                                                                        "description":  "Read Cursor composer history."
-                                                                                                    },
-                                                                 "folderAIHistory.maxItems":  {
-                                                                                                  "type":  "number",
-                                                                                                  "default":  500,
-                                                                                                  "minimum":  1,
-                                                                                                  "maximum":  5000,
-                                                                                                  "description":  "Maximum conversations to show."
-                                                                                              }
-                                                             }
-                                          }
-                    },
-    "scripts":  {
-                    "compile":  "tsc -p .",
-                    "watch":  "tsc -watch -p .",
-                    "vscode:prepublish":  "npm run compile"
+                {
+                    "command": "folderAIHistory.showOutput",
+                    "when": "view == folderAIHistory.history",
+                    "group": "navigation"
                 },
-    "dependencies":  {
-                         "sql.js":  "^1.11.0"
-                     },
-    "devDependencies":  {
-                            "@types/node":  "^20.14.0",
-                            "@types/sql.js":  "^1.4.9",
-                            "@types/vscode":  "^1.85.0",
-                            "typescript":  "^5.5.0"
-                        }
+                {
+                    "command": "folderAIHistory.openSettings",
+                    "when": "view == folderAIHistory.history",
+                    "group": "navigation"
+                }
+            ]
+        },
+        "commands": [
+            {
+                "command": "folderAIHistory.refresh",
+                "title": "AI History: Refresh",
+                "icon": "$(refresh)"
+            },
+            {
+                "command": "folderAIHistory.showOutput",
+                "title": "AI History: Show Output",
+                "icon": "$(output)"
+            },
+            {
+                "command": "folderAIHistory.openPrompt",
+                "title": "AI History: Open Prompt"
+            },
+            {
+                "command": "folderAIHistory.openSettings",
+                "title": "AI History: Configure Sources",
+                "icon": "$(settings-gear)"
+            }
+        ],
+        "configuration": {
+            "title": "Folder AI History",
+            "properties": {
+                "folderAIHistory.sources.codex": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Read Codex session history."
+                },
+                "folderAIHistory.sources.opencode": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Read OpenCode session history."
+                },
+                "folderAIHistory.sources.cursor": {
+                    "type": "boolean",
+                    "default": true,
+                    "description": "Read Cursor composer history."
+                },
+                "folderAIHistory.maxItems": {
+                    "type": "number",
+                    "default": 500,
+                    "minimum": 1,
+                    "maximum": 5000,
+                    "description": "Maximum conversations to show."
+                }
+            }
+        }
+    },
+    "scripts": {
+        "compile": "tsc -p .",
+        "watch": "tsc -watch -p .",
+        "vscode:prepublish": "npm run compile"
+    },
+    "dependencies": {
+        "sql.js": "^1.11.0"
+    },
+    "devDependencies": {
+        "@types/node": "^20.14.0",
+        "@types/sql.js": "^1.4.9",
+        "@types/vscode": "^1.85.0",
+        "typescript": "^5.5.0"
+    }
 }
